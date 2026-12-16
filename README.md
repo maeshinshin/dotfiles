@@ -23,13 +23,13 @@ user:
   uid: 501                     # optional on NixOS
   shell: !pkg bashInteractive
 
-brew:                          # macOS only
-  brews: [git]
-  casks: [firefox]
-
 system:
   packages: [vim]              # environment.systemPackages
   settings: {}                 # nix-darwin / NixOS options, as is
+
+brew:                          # macOS only
+  brews: [git]
+  casks: [firefox]
 
 home:
   packages: [ripgrep]          # home.packages

@@ -5,15 +5,7 @@ user:
   uid: 501
   shell: !pkg bashInteractive
 
-brew:
-  brews: []
-  casks:
-    - orbstack
-    - firefox
-    - thunderbird
-
 system:
-  packages: []
   settings:
     system:
       stateVersion: 6
@@ -84,6 +76,9 @@ system:
           askForPasswordDelay: 0
         trackpad:
           Clicking: true
+      keyboard:
+        enableKeyMapping: true
+        remapCapsLockToControl: true
       activationScripts:
         preActivation:
           text: |
@@ -114,13 +109,25 @@ system:
       onActivation:
         autoUpdate: false
         cleanup: zap
+        upgrade: true
       masApps:
         Xcode: 497799835
+
+    fonts:
+      packages:
+        - !pkg hackgen-nf-font
 
     programs:
       bash:
         enable: true
 
+brew:
+  casks:
+    - firefox
+    - thunderbird
+    - slack
+    - discord
+    - bitwarden
 
 home:
   packages:
@@ -129,32 +136,37 @@ home:
     - jq
     - tree
     - wget
+    - docker-client
+    - xh
   settings:
     home:
       stateVersion: "26.11"
+      sessionPath:
+        - $HOME/go/bin
       shellAliases:
-        cat: bat --paging=never
+        cat: bat --paging=never --style=plain
       file:
         Pictures/Screenshots/.keep:
           text: ""
 
-    programs:
-      home-manager:
+    services:
+      colima:
         enable: true
+        profiles:
+          default:
+            isService: false
+            isActive: true
+            setDockerHost: true
 
+    programs:
       bash:
         enable: true
-        enableCompletion: true
         historyControl: [ignoreboth, erasedups]
         historySize: 10000000
         historyFileSize: 10000000
         shellOptions: [histappend, checkwinsize, globstar]
-        sessionVariables:
-          EDITOR: nvim
         initExtra: |
           eval "$(batman --export-env)"
-        profileExtra: |
-          [ -r ~/.bashrc ] && . ~/.bashrc
 
       bat:
         enable: true
@@ -173,7 +185,6 @@ home:
 
       eza:
         enable: true
-        enableBashIntegration: true
 
       direnv:
         enable: true
@@ -182,10 +193,14 @@ home:
 
       fzf:
         enable: true
-        enableBashIntegration: true
         changeDirWidget:
           command: fd --type d --hidden --follow --exclude .git
           options: ["--preview 'tree -C {} | head -200'"]
+
+      go:
+        enable: true
+        telemetry:
+          mode: "off"
 
       git:
         enable: true
@@ -208,11 +223,19 @@ home:
           core:
             editor: nvim
 
+      herdr:
+        enable: true
+
       neovim:
         enable: true
         defaultEditor: true
         viAlias: true
         vimAlias: true
+        sideloadInitLua: true
+        extraPackages:
+          - !pkg nodejs
+          - !pkg python3
+          - !pkg tree-sitter
 
       nh:
         enable: true
@@ -220,11 +243,9 @@ home:
 
       nix-index:
         enable: true
-        enableBashIntegration: true
 
       starship:
         enable: true
-        enableBashIntegration: true
 
       zellij:
         enable: true
