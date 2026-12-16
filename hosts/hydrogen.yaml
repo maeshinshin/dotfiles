@@ -208,6 +208,11 @@ home:
           user:
             name: maeshinshin
             email: 106868314+maeshinshin@users.noreply.github.com
+            signingkey: 8DFBDFD651D07C797CF03CE6B290F838837ED14D
+          commit:
+            gpgsign: true
+          tag:
+            gpgsign: true
           init:
             defaultBranch: main
           pull:
@@ -222,6 +227,9 @@ home:
             conflictStyle: zdiff3
           core:
             editor: nvim
+
+      gpg:
+        enable: true
 
       herdr:
         enable: true
