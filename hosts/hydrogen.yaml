@@ -1,0 +1,234 @@
+platform: aarch64-darwin
+
+user:
+  name: maeshin
+  uid: 501
+  shell: !pkg bashInteractive
+
+brew:
+  brews: []
+  casks:
+    - orbstack
+    - firefox
+    - thunderbird
+
+system:
+  packages: []
+  settings:
+    system:
+      stateVersion: 6
+      defaults:
+        NSGlobalDomain:
+          AppleEnableSwipeNavigateWithScrolls: true
+          AppleInterfaceStyle: Dark
+          AppleKeyboardUIMode: 2
+          ApplePressAndHoldEnabled: false
+          AppleScrollerPagingBehavior: true
+          AppleShowAllExtensions: true
+          AppleShowAllFiles: true
+          InitialKeyRepeat: 15
+          KeyRepeat: 2
+          NSAutomaticCapitalizationEnabled: false
+          NSAutomaticDashSubstitutionEnabled: false
+          NSAutomaticPeriodSubstitutionEnabled: false
+          NSAutomaticQuoteSubstitutionEnabled: false
+          NSAutomaticSpellingCorrectionEnabled: false
+          NSAutomaticWindowAnimationsEnabled: false
+          NSDocumentSaveNewDocumentsToCloud: false
+          NSStatusItemSelectionPadding: 6
+          NSStatusItemSpacing: 6
+          NSTableViewDefaultSizeMode: 1
+          NSWindowResizeTime: 0.001
+          NSWindowShouldDragOnGesture: true
+          _HIHideMenuBar: true
+          com.apple.mouse.tapBehavior: 1
+          com.apple.springing.delay: 0.1
+          com.apple.swipescrolldirection: true
+          com.apple.trackpad.scaling: 2.0
+        WindowManager:
+          AppWindowGroupingBehavior: false
+          EnableStandardClickToShowDesktop: false
+          EnableTiledWindowMargins: false
+          EnableTilingByEdgeDrag: true
+          EnableTilingOptionAccelerator: true
+          EnableTopTilingByEdgeDrag: true
+          GloballyEnabled: false
+          StandardHideDesktopIcons: true
+        controlcenter:
+          BatteryShowPercentage: true
+        desktopservices:
+          DSDontWriteNetworkStores: true
+          DSDontWriteUSBStores: true
+        dock:
+          appswitcher-all-displays: false
+          autohide: true
+          autohide-delay: 0.0
+          autohide-time-modifier: 0.2
+          mineffect: genie
+          mru-spaces: false
+          show-recents: false
+          tilesize: 44
+        finder:
+          AppleShowAllExtensions: true
+          AppleShowAllFiles: true
+          FXDefaultSearchScope: SCcf
+          FXEnableExtensionChangeWarning: false
+          FXPreferredViewStyle: Nlsv
+          ShowPathbar: true
+          ShowStatusBar: true
+          _FXSortFoldersFirst: true
+        screencapture:
+          location: /Users/maeshin/Pictures/Screenshots
+        screensaver:
+          askForPassword: true
+          askForPasswordDelay: 0
+        trackpad:
+          Clicking: true
+      activationScripts:
+        preActivation:
+          text: |
+            if [ -d /Applications/Xcode.app ]; then
+              if [ "$(/usr/bin/xcode-select -p)" != /Applications/Xcode.app/Contents/Developer ]; then
+                /usr/bin/xcode-select -s /Applications/Xcode.app/Contents/Developer
+              fi
+              /usr/bin/xcodebuild -license accept
+              /usr/bin/xcodebuild -checkFirstLaunchStatus || /usr/bin/xcodebuild -runFirstLaunch
+            fi
+
+    nix:
+      settings:
+        experimental-features: [nix-command, flakes]
+      gc:
+        automatic: true
+        options: --delete-older-than 30d
+      optimise:
+        automatic: true
+
+    security:
+      pam:
+        services:
+          sudo_local:
+            touchIdAuth: true
+
+    homebrew:
+      onActivation:
+        autoUpdate: false
+        cleanup: zap
+      masApps:
+        Xcode: 497799835
+
+    programs:
+      bash:
+        enable: true
+
+
+home:
+  packages:
+    - ripgrep
+    - fd
+    - jq
+    - tree
+    - wget
+  settings:
+    home:
+      stateVersion: "26.11"
+      shellAliases:
+        cat: bat --paging=never
+      file:
+        Pictures/Screenshots/.keep:
+          text: ""
+
+    programs:
+      home-manager:
+        enable: true
+
+      bash:
+        enable: true
+        enableCompletion: true
+        historyControl: [ignoreboth, erasedups]
+        historySize: 10000000
+        historyFileSize: 10000000
+        shellOptions: [histappend, checkwinsize, globstar]
+        sessionVariables:
+          EDITOR: nvim
+        initExtra: |
+          eval "$(batman --export-env)"
+        profileExtra: |
+          [ -r ~/.bashrc ] && . ~/.bashrc
+
+      bat:
+        enable: true
+        extraPackages:
+          - !pkg bat-extras.batdiff
+          - !pkg bat-extras.batman
+          - !pkg bat-extras.batgrep
+          - !pkg bat-extras.batwatch
+
+      delta:
+        enable: true
+        enableGitIntegration: true
+        options:
+          navigate: true
+          line-numbers: true
+
+      eza:
+        enable: true
+        enableBashIntegration: true
+
+      direnv:
+        enable: true
+        nix-direnv:
+          enable: true
+
+      fzf:
+        enable: true
+        enableBashIntegration: true
+        changeDirWidget:
+          command: fd --type d --hidden --follow --exclude .git
+          options: ["--preview 'tree -C {} | head -200'"]
+
+      git:
+        enable: true
+        settings:
+          user:
+            name: maeshinshin
+            email: 106868314+maeshinshin@users.noreply.github.com
+          init:
+            defaultBranch: main
+          pull:
+            rebase: true
+          push:
+            autoSetupRemote: true
+          fetch:
+            prune: true
+          diff:
+            algorithm: histogram
+          merge:
+            conflictStyle: zdiff3
+          core:
+            editor: nvim
+
+      neovim:
+        enable: true
+        defaultEditor: true
+        viAlias: true
+        vimAlias: true
+
+      nh:
+        enable: true
+        flake: /Users/maeshin/git/dotfiles
+
+      nix-index:
+        enable: true
+        enableBashIntegration: true
+
+      starship:
+        enable: true
+        enableBashIntegration: true
+
+      zellij:
+        enable: true
+
+      zoxide:
+        enable: true
+        options: [--cmd cd]
