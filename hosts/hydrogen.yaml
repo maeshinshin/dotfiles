@@ -141,6 +141,17 @@ home:
   settings:
     home:
       stateVersion: "26.11"
+      extraActivationPath:
+        - !pkg git
+      activation:
+        astronvim:
+          after: [writeBoundary]
+          before: []
+          data: |
+            if [ ! -e "$HOME/.config/nvim" ]; then
+              run git clone --depth 1 https://github.com/AstroNvim/template "$HOME/.config/nvim"
+              run rm -rf "$HOME/.config/nvim/.git"
+            fi
       sessionPath:
         - $HOME/go/bin
       shellAliases:
@@ -244,6 +255,9 @@ home:
           - !pkg nodejs
           - !pkg python3
           - !pkg tree-sitter
+          - !pkg cargo
+          - !pkg rustc
+          - !pkg ruby
 
       nh:
         enable: true
