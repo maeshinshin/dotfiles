@@ -90,6 +90,11 @@ system:
               /usr/bin/xcodebuild -checkFirstLaunchStatus || /usr/bin/xcodebuild -runFirstLaunch
             fi
 
+    nixpkgs:
+      config:
+        allowUnfreePackages:
+          - claude-code
+
     nix:
       settings:
         experimental-features: [nix-command, flakes]
@@ -186,6 +191,9 @@ home:
           - !pkg bat-extras.batman
           - !pkg bat-extras.batgrep
           - !pkg bat-extras.batwatch
+
+      claude-code:
+        enable: true
 
       delta:
         enable: true
