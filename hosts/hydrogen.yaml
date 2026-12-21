@@ -216,6 +216,18 @@ home:
           command: fd --type d --hidden --follow --exclude .git
           options: ["--preview 'tree -C {} | head -200'"]
 
+      ghostty:
+        enable: true
+        package: !pkg ghostty-bin
+        settings:
+          font-family: HackGen Console NF
+          font-size: 14
+          macos-option-as-alt: true
+          copy-on-select: clipboard
+          clipboard-read: ask
+          clipboard-write: allow
+          shell-integration-features: ssh-env,ssh-terminfo
+
       go:
         enable: true
         telemetry:
